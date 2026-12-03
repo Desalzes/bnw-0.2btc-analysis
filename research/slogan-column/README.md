@@ -55,3 +55,23 @@ On the pedestal, the l in slavery and place shares the short horizontal foot vis
 ## Reproduce
 
 From the repository root, run `python research/slogan-column/check.py` with Pillow installed. It verifies the original PNG hash and dictionary length, enumerates character choices, and prints omitted-row results, the neighboring column and conditional layout counts. This is a test of artwork and word-list readings. No wallet match has been established.
+
+## Does the artwork indicate a separate passphrase?
+
+**MOON is the strongest explicitly marked candidate for an extra word.** The clock inscription asks for the sum of two numbers. Using the measured hand positions in the [image analysis](../../README.md), the red hand carrying MOON runs between 12 and 1. Its opposite end runs between 6 and 7. Both give 13. TOWER gives 3 at the marked end and 15 at the other. For a twelve-word reading, MOON therefore has a plausible role after the numbered sequence. The picture supplies neither a wallet format nor an instruction to enter a separate password. An empty passphrase remains a live interpretation.
+
+There is an important dependence in that evidence. Enumerating the six opposite pairs of numeral gaps on an ordinary dial gives the following sums:
+
+| Opposite gap sums | 13 / 13 | 3 / 15 | 5 / 17 | 7 / 19 | 9 / 21 | 11 / 23 |
+|---|---|---|---|---|---|---|
+| Same reading from either end | Yes | No | No | No | No | No |
+
+The distinctive choice is **where the artist put the MOON label**. Once the hand is on that axis, the second 13 follows automatically. Counting the endpoints as independent confirmations overstates the case. The unlabelled hand can also give 21, so a twelve-word interpretation requires an additional assumption.
+
+**BITCOIN already does a visible job.** Its letters locate the seven painted words. The Liberty-base inscription repeats BITCOIN, but repeating a reading cue does not establish that it also serves as a passphrase. The archived work already considers that possibility. The [test catalog](../../TESTED.md) documents empty and MOON cases and separate BITCOIN tests. The [cone-order summary](../../README.md) specifies the phrase structure used for several of those spellings.
+
+**Which prior exclusion bears on this reading?** The published two-open-word result requires four fixed words (SUBJECT, TOWER, EYE, PYRAMID), all five of FOOD, THIS, REAL, ONE and ORDER, plus BLACK. Compare that with the seven slogan readings. Only ONE and BLACK overlap with those ten required words. Their union contains **15 distinct words**, so no twelve-word phrase can satisfy both descriptions. That particular result cannot settle whether the seven-row reading works with MOON or with an empty passphrase. Other archived families have different requirements.
+
+**Do the discarded letters supply a password of their own?** Removing the unique selected substring from each of the three shortened words leaves S from LIVES, JUST from JUSTICE and K + ING from KILLING. Concatenation in painted order gives SJUSTKING. The last remainder requires joining text on opposite sides of ILL. The neighboring-column control gives identical remainders. There is no separate image instruction to move the initial S or rearrange the output, so this supplies little evidence for another password.
+
+These are interpretations of the artwork and a set comparison against a documented search family. No new wallet check was run.
