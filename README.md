@@ -9,6 +9,7 @@ What this repository provides:
 - **A verified, read-only GPU search engine** ([`gpu_setperm.py`](puzzles/btc-02-picture/harness/gpu_setperm.py), engine hash `9cb088b6d185f485`) for BIP39, Electrum v2 (12/13-word), and raw no-checksum (`bip39raw`) spaces, running a register-resident PBKDF2-HMAC-SHA512 OpenCL kernel (~94% of hashcat class on Blackwell), backed by 383 unit/parity tests and CPU reference solvers.
 - **A reproducible run ledger and config archive** ([`ledger/runs.jsonl`](puzzles/btc-02-picture/ledger/runs.jsonl), [`harness/templates/`](puzzles/btc-02-picture/harness/templates/)) up to the **2026-10-02 07:12** export cutoff (`718` verified `NO_MATCH` runs, `1.48 × 10¹²` candidates tested), along with independent audit reports ([`lanes/`](puzzles/btc-02-picture/lanes/)) and a `SHA-256` manifest.
 - **A current exclusion summary through 2026-12-08** covering post-cutoff GPU, CPU, and image-forensic sweeps (`3,856` more verified home-card GPU `NO_MATCH` runs totaling `23.15 × 10¹²` candidates, listed run by run, plus rented GPU batches, `0` hits), plus measured corrections so compute is not wasted repeating closed searches or debunked readings.
+- **Open theories** ([`research/open-theories/`](research/open-theories/README.md), 2026-12-08): the newer framings, the readings ranked but never run, and the image measurements nobody has made.
 
 ## Target and chain facts
 
