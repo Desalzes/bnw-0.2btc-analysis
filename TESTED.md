@@ -7,6 +7,51 @@ and the GPU runs are logged in `puzzles/btc-02-picture/ledger/`. The totals belo
 the tables). This is a record of what was ruled out; it is not a solution, and a NO MATCH covers only the candidates its own config
 describes (see "What a NO MATCH means").
 
+The record has since been carried forward to **2026-12-08**; see "After the snapshot" just below. The rest of this page describes the
+snapshot only.
+
+## After the snapshot (2026-10-02 to 2026-12-08)
+
+The code and configs in this repository stay frozen at the 2026-10-02 snapshot. The runs that followed are listed in
+`puzzles/btc-02-picture/ledger/runs-since-snapshot.jsonl`: every ledger record after the cutoff, in the same format as `runs.jsonl`,
+with the operator's sign-off text removed and two fields added, `batch` (the run folder) and `config` (the config's file name).
+Recompute the totals with `python3 tools/tally.py --ledger puzzles/btc-02-picture/ledger/runs-since-snapshot.jsonl`.
+
+What this part of the record can and cannot show:
+
+- It shows how much was searched, when, under which batch and config name, and that every block of every finished run passed its
+  checks: for the 3,843 runs of the set-permutation engine, `blocks_verified + blocks_from_checkpoint = blocks` in every record, no
+  audit was skipped, and 10,604,816 planted test seeds were found and none lost.
+- It cannot be rebuilt from this repository. These runs used later versions of the engine (one of them adds an old-Electrum kernel,
+  the 13 records marked `"engine": "v1_gpu"`, which record no valid count) and about 15,000 config files that are not published here.
+  Each record's `sig` is a hash of its config and engine, so it identifies the run but cannot be checked without them.
+
+| Month (ledger time) | Runs | Tested | Valid |
+|---|---:|---:|---:|
+| 10-02 07:13 - 10-31 | 1,102 | 3,508,585,797,853 | 38,068,542,114 |
+| 11-01 - 11-30 | 2,703 | 19,398,360,611,176 | 294,965,906,878 |
+| 12-01 - 12-08 | 51 | 239,728,928,144 | 18,996,220,277 |
+| **All after the snapshot** | **3,856** | **23,146,675,337,173** | **352,030,669,269** |
+| **With the snapshot (718 runs above)** | **4,574** | **24,625,943,831,292** | **369,830,165,877** |
+
+All 3,856 ended NO MATCH; the ledger still has no FOUND or VOID record. There are 49 more START records than finished runs: 44 are
+restarts after an interruption or a reboot, each resumed from its checkpoint and finished as a later record, and 5 runs were stopped
+and never finished, so they cover nothing. Of the 3,856, 3,848 have distinct signatures. The
+families overlap, so the totals overstate distinct coverage.
+
+By theme (each run folder is assigned to one theme; the `batch` field lets anyone regroup them differently):
+
+| Theme | Batches | Runs | Tested | First - last |
+|---|---:|---:|---:|---|
+| Long-running work queues (many families: one-open and two-open full-list shapes, paths, passphrase tiers) | 3 | 2,064 | 15,558,029,520,197 | 10-02 - 11-16 |
+| Clock, dial and keypad readings | 9 | 300 | 306,195,807,896 | 10-29 - 12-05 |
+| Word order, pins and open slots (dropped or swapped pins, cone order, splits, trip lists) | 23 | 383 | 4,073,770,724,348 | 10-03 - 12-06 |
+| Passphrases, named strings and word lists from the picture | 23 | 103 | 211,414,908,543 | 10-23 - 11-21 |
+| Other formats and lengths (raw text, old Electrum, other word lists, 15 words, other wallet forms) | 11 | 306 | 489,404,126,744 | 10-03 - 11-21 |
+| Readings proposed outside the main queue (other solvers, other AI tools, idea reviews) | 23 | 700 | 2,507,860,249,445 | 10-21 - 12-08 |
+
+The runs on rented cards (an L4 and a 4x RTX 4090 machine, October) are not in this ledger; the README summarizes them.
+
 ## What a run is
 
 - **tested:** raw candidates enumerated. **valid:** candidates passing the BIP39 checksum (1 in 16 for 12 words) or Electrum's version

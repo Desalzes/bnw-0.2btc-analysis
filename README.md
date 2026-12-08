@@ -8,7 +8,7 @@ What this repository provides:
 
 - **A verified, read-only GPU search engine** ([`gpu_setperm.py`](puzzles/btc-02-picture/harness/gpu_setperm.py), engine hash `9cb088b6d185f485`) for BIP39, Electrum v2 (12/13-word), and raw no-checksum (`bip39raw`) spaces, running a register-resident PBKDF2-HMAC-SHA512 OpenCL kernel (~94% of hashcat class on Blackwell), backed by 383 unit/parity tests and CPU reference solvers.
 - **A reproducible run ledger and config archive** ([`ledger/runs.jsonl`](puzzles/btc-02-picture/ledger/runs.jsonl), [`harness/templates/`](puzzles/btc-02-picture/harness/templates/)) up to the **2026-10-02 07:12** export cutoff (`718` verified `NO_MATCH` runs, `1.48 × 10¹²` candidates tested), along with independent audit reports ([`lanes/`](puzzles/btc-02-picture/lanes/)) and a `SHA-256` manifest.
-- **A current exclusion summary through 2026-11-17** covering post-cutoff GPU, CPU, and image-forensic sweeps (`3,899` verified home-card GPU `NO_MATCH` runs totaling `20.65 × 10¹²` candidates, plus rented GPU batches, `0` hits), plus measured corrections so compute is not wasted repeating closed searches or debunked readings.
+- **A current exclusion summary through 2026-12-08** covering post-cutoff GPU, CPU, and image-forensic sweeps (`3,856` more verified home-card GPU `NO_MATCH` runs totaling `23.15 × 10¹²` candidates, listed run by run, plus rented GPU batches, `0` hits), plus measured corrections so compute is not wasted repeating closed searches or debunked readings.
 
 ## Target and chain facts
 
@@ -77,7 +77,7 @@ Slots `2, 4, 5, 6, 7, 8` have only weak count/theme guesses (`camera`, `mask`, `
 
 ## Withdrawn claims and debunked readings
 
-Measured checks (through `2026-11-17`) overturned the following recurring claims:
+Measured checks (through `2026-12-08`) overturned the following recurring claims:
 
 | Claim | Measured fact |
 |---|---|
@@ -95,14 +95,19 @@ Measured checks (through `2026-11-17`) overturned the following recurring claims
 | `0.201 BTC` balance means `2 of 10` | Author sent exact `0.2 BTC`; `107,284 sat` are later stranger deposits |
 | Space Needle aligns with seal slot 11 | `FOOD` ink centroid sits at dial `4.73` (`4\|5`), not `5\|6` |
 | List-number sums in picture words are signal | Six `a + b = c` sums across 32 BIP39 words occur ~1 in 6 by chance (`2026-11-12`) |
+| A reading is likelier because its phrase passes the BIP39 checksum | Any word order passes `1 in 16` however it was chosen, so the checksum cannot rank readings (`2026-11-19`) |
+| The giant faint `BiTCOIN` behind the title picks words from the micro-text | At chance (shift null `p = 0.467`); its `10` CPU configs `NO MATCH` (`2026-11-23`) |
+| Yellow polyline, pyramid groups or triangle geometry give a word order | All at chance (`220` triangle triples, `5,498,948` pyramid-group compares, `2026-11-23`) |
+| Hidden text by numeral `10` of the clock | Filter speckle (`2026-11-20`) |
 | Steganography / CLIP / Atlanta painter | No PNG/LSB/OpenStego/stegpy/cloacked-pixel/FFT payload; CLIP ranks core words at chance (`p = 0.14`); Charly Palmer link unsubstantiated |
 
 ## What has been tested
 
 - **In this repository's reproducible ledger (cutoff `2026-10-02 07:12`):** `718` verified GPU `NO_MATCH` runs (`716` distinct signatures), `1,479,268,494,119` (`1.48 × 10¹²`) tested, `17,799,496,608` valid, `1,013,496` planted seeds found, `0` hits. Full breakdown in [TESTED.md](TESTED.md).
-- **Full working record through `2026-11-17` (beyond the published snapshot):** `3,899` verified home-card GPU `NO_MATCH` runs (`20,646,944,488,532` tested, `230,264,856,616` valid, `0` VOID, `0` FOUND), plus rented L4 and 4× RTX 4090 batches (`4,100+` finished GPU runs across `13,425` drafted configs).
+- **Run list after the snapshot (`2026-10-02` to `2026-12-08`):** `3,856` more verified home-card GPU `NO_MATCH` runs, `23,146,675,337,173` tested, `352,030,669,269` valid, `10,604,816` planted seeds found, `0` VOID, `0` FOUND, in [`ledger/runs-since-snapshot.jsonl`](puzzles/btc-02-picture/ledger/runs-since-snapshot.jsonl). Each record names its batch and config, but those later configs and engine versions are not published, so these runs cannot be rebuilt from this repository. Totals by month and theme in [TESTED.md](TESTED.md#after-the-snapshot-2026-10-02-to-2026-12-08).
+- **Home card in all, to `2026-12-08`:** `4,574` runs, `24,625,943,831,292` (`2.46 × 10¹³`) tested, `0` hits. Rented L4 and 4× RTX 4090 batches in October added `4,100+` finished GPU runs across `13,425` drafted configs; they are not in either ledger file.
 
-### Summary of closed spaces (to 2026-11-17, all NO MATCH)
+### Summary of closed spaces (to 2026-12-08, all NO MATCH)
 
 | Family | What ran | What it does NOT exclude |
 |---|---|---|
@@ -115,6 +120,7 @@ Measured checks (through `2026-11-17`) overturned the following recurring claims
 | **Alternative formats & lengths** | `152` raw runs (`29` cheapest twins on CPU); old Electrum 1.x (`~1.1B` phrases across 9 families); 8 non-English BIP39 lists (tight CPU); BIP39-15 (`13`-word & 6-pin probes, `15`-word visual groups); `18/21/24`-word community tables; `34,545` BIP39 / `29,200` Electrum free-string seeds; `11` solved-puzzle conventions | Full-list 15/24-word spaces; `399` held raw twins (`~1,866 h`); non-P2PKH address types |
 | **Passphrases & Ciphers** | `1,318` tier-0 + `818` tier-1 strings, `55` date forms, `26,239` brainwallets, `6,059` vowel-swapped strings, Russian border clauses (`237` runs), flag-colour slogans, `17` Elder Futhark rune-name configs (`4.06B`), cipher numbers as keys/entropy | Unlisted passphrases over full 1-open/2-open spaces; trailing-space passphrases |
 | **Image & Keyed Stego** | Container/alpha/LSB, noise/chroma/resampling/copy-move/TruFor, OCR, 4 object detectors, 2 VLMs, CLIP (`2,048` words), whole-image FFT, `181,330` passphrases (`489,870` encodings) against OpenStego random/plain, stegpy, and cloacked-pixel | Tools outside tested set (OpenPuff, SilentEye); passwords outside `181,330` list |
+| **Added 2026-11-17 to 2026-12-08** | Handwritten initials (`6` configs), fold readings (`17`), date orders (`7`, CPU); old Electrum 1.x leftovers (`4`, `361.69M`); `206` passphrase contenders on the one-open and tight shapes, ranks 2 to 11 on the cone three-open (`E12`); `10` fifteen-word tiles; phone-keypad (T9) strings (`330` CPU, `24` GPU on every order, `black@9` `E12` with `moon`); clock hub at the pyramid apex (`32.2M`, CPU); the clock's measured numbers as the passphrase (`2`); `black` free over the six-word top form (`84.6B`); cone vowel swaps and removals; a `15`-config theory pass and `33` crosses of the readings; the slogan `BITCOIN` column in `8` layouts; the written-only 15-word shape | Held, not run: slots 3, 6, 12 open raw; trailing-space non-BIP39 passphrases; flag passphrase without a repeated `food@9`; an 18-word count form; `205` mid-picture 15-word rows; a `781`-row family (`343.5 h`); `40` wide handwritten tiles; split BIP39 raw (`37.5 h` each); 18/19-word Electrum |
 
 ## The GPU engine
 
@@ -209,7 +215,7 @@ Working record compiled with AI coding agents; code is MIT ([LICENSE](LICENSE)),
 14. Bitcoin whitepaper: <https://bitcoin.org/bitcoin.pdf>
 15. `johncantrell97/bip39-solver-gpu`: <https://github.com/johncantrell97/bip39-solver-gpu>
 
-*Ledger files reflect the `2026-10-02 07:12` cutoff; post-cutoff coverage and withdrawn claims reflect the working record as of `2026-11-17`.*
+*Code, configs and `ledger/runs.jsonl` reflect the `2026-10-02 07:12` cutoff; `ledger/runs-since-snapshot.jsonl`, post-cutoff coverage and withdrawn claims reflect the working record as of `2026-12-08`.*
 
 ## Support and contact
 

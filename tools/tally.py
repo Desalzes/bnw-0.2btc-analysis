@@ -66,7 +66,7 @@ def summarize(rows):
         "starts": sum(1 for r in rows if r["status"] == "START"),
         "runs": len(done),
         "tested": sum(r["tested"] for r in done),
-        "valid": sum(r["valid"] for r in done),
+        "valid": sum(r.get("valid", 0) for r in done),   # the 13 old-Electrum (v1_gpu) runs record no valid count
         "distinct_sigs": len(first),
         "tested_once": sum(r["tested"] for r in first.values()),
         "plants": sum(r.get("plants_found", 0) for r in done),
